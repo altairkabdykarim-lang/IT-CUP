@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d18">
+<title>IT-CUP — CS2 рейтинг</title>
+<style>
+:root{--bg:#070c15;--panel:#101d2c;--panel2:#142438;--line:#263d56;--blue:#36a9ff;--blue2:#167bd0;--text:#f2f7ff;--muted:#91a4b8;--purple:#9c8cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#102a46 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b1522ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;display:flex;align-items:center;gap:9px;padding:12px 20px;overflow-x:auto}
+.nav a,.nav button{white-space:nowrap;color:#b6c7d8;text-decoration:none;border:0;background:transparent;padding:11px 13px;border-radius:8px;font-weight:650;cursor:pointer}
+.nav a:hover,.nav button:hover,.nav a.active{background:#1a3854;color:white}
+.brand{max-width:1150px;margin:auto;padding:24px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20354a}
+.logo{display:flex;align-items:center;gap:13px;font-size:28px;font-weight:900;letter-spacing:-1px}.logo em{font-style:normal;color:var(--blue)}
+.logo svg{width:54px;height:54px}
+main{max-width:1150px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:clamp(30px,5vw,46px);margin:12px 0 22px;letter-spacing:-1.5px}h1 span{color:var(--blue)}
+.hero{position:relative;overflow:hidden;padding:35px;border:1px solid #31506d;border-radius:24px;background:linear-gradient(115deg,#14283e,#102237 65%,#102f4d);margin-bottom:20px}
+.hero:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #358fd255;border-radius:50%;right:-100px;top:-170px;box-shadow:0 0 0 35px #358fd20b,0 0 0 70px #358fd208}
+.kicker{font-size:12px;letter-spacing:3px;font-weight:850;color:#6fc4ff}.hero h2{font-size:clamp(26px,4vw,38px);line-height:1.13;margin:17px 0 12px;max-width:600px}.hero p{color:#b4c5d6;font-size:17px;line-height:1.6;max-width:650px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 20px}.stat,.card{background:linear-gradient(145deg,#142536,#101c29);border:1px solid var(--line);border-radius:18px}.stat{padding:20px}.stat strong{display:block;font-size:30px;margin-bottom:8px}.stat small{color:var(--muted);font-weight:800;letter-spacing:1px;text-transform:uppercase;font-size:11px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}.card{padding:22px;margin-bottom:18px}.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.card h3{font-size:21px;margin:0}.hint{font-size:13px;color:var(--muted)}
+.rows{display:flex;flex-direction:column}.item{display:flex;align-items:center;gap:13px;padding:14px 0;border-bottom:1px solid #26384a}.item:last-child{border-bottom:0}.rank{width:34px;color:#9daac0;font-weight:900;font-size:19px}.avatar{width:42px;height:42px;border-radius:12px;background:#183b5a;border:1px solid #32638a;display:grid;place-items:center;color:#9bd7ff;font-weight:900}.info{min-width:0;flex:1}.info b{display:block;font-size:16px;overflow-wrap:anywhere}.info small{display:block;color:var(--muted);margin-top:4px}.score{font-size:20px;font-weight:900;color:#e9f5ff}.tag{display:inline-block;padding:5px 9px;border-radius:7px;background:#123c5c;color:#7dccff;font-size:11px;font-weight:850;letter-spacing:.7px}
+.match{padding:16px 0;border-bottom:1px solid #26384a}.match:last-child{border:0}.matchtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:10px}.teams{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800}.teams .vs{color:var(--blue);font-size:12px}.mvp{margin-top:11px;color:#b7c9da;font-size:13px}.mvp b{color:#71c6ff}
+.empty{color:var(--muted);padding:18px 0;line-height:1.5}.admin{display:none}.admin.open{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;color:#a9bed1;font-size:12px;font-weight:750;margin:0 0 7px}.field input,.field select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #34506b;background:#0a1522;color:white;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--blue)}.btn{border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(100deg,#1686d8,#32b4ff);color:#04111e;font-weight:900;cursor:pointer}.btn.secondary{background:#20384f;color:#d8eaff}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.danger{color:#ff9d9d;background:#3b2028;border:0;border-radius:8px;padding:7px 10px;cursor:pointer}
+footer{border-top:1px solid #20354a;color:#788da3;text-align:center;padding:25px;font-size:13px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.brand{padding:17px 20px}.hero{padding:25px}}
+@media(max-width:480px){main{padding:20px 14px 45px}.nav{padding:8px 10px}.nav a,.nav button{padding:10px;font-size:13px}.logo{font-size:23px}.logo svg{width:46px;height:46px}.card{padding:17px}.formgrid{grid-template-columns:1fr}.stat{padding:16px}.stat strong{font-size:25px}}
+</style>
+</head>
+<body>
+<header><nav class="nav">
+<a class="active" href="#home">Главная</a><a href="#mvp">MVP рейтинг</a><a href="#matches">Матчи</a><a href="#players">Игроки</a><a href="#admin" onclick="showAdmin()">Админ-панель</a>
+</nav></header>
+<div class="brand">
+  <div class="logo">
+      <svg viewBox="0 0 100 100" role="img" aria-label="IT-CUP logo"><path d="M50 4 91 27v46L50 96 9 73V27Z" fill="#102e49" stroke="#38aaff" stroke-width="3"/><path d="M28 35h44v9H55v31H45V44H28z" fill="#eaf6ff"/><path d="M61 54h12v21H61z" fill="#38aaff"/><path d="M25 22h50" stroke="#38aaff" stroke-width="3" stroke-linecap="round"/></svg>
+          <div>IT-<em>CUP</em></div>
+            </div>
+              <span class="tag">COUNTER-STRIKE 2</span>
+              </div>
+              <main id="home">
+              <h1>Главная <span>IT-CUP</span></h1>
+              <section class="hero"><div class="kicker">COUNTER-STRIKE 2 · TOURNAMENT HUB</div><h2>Турнирная площадка IT-CUP</h2><p>Рейтинг игроков по MVP, результаты матчей, команды и статистика турнира в одном месте.</p></section>
+              <section class="stats">
+              <div class="stat"><strong id="teamCount">0</strong><small>Команд</small></div>
+              <div class="stat"><strong id="playerCount">0</strong><small>Игроков</small></div>
+              <div class="stat"><strong id="matchCount">0</strong><small>Сыграно матчей</small></div>
+              <div class="stat"><strong id="mvpTotal">0</strong><small>Выдано MVP</small></div>
+              </section>
+              <div class="grid">
+              <section class="card" id="mvp"><div class="card-head"><h3>Топ игроков по MVP</h3><span class="tag">MVP RANKING</span></div><div class="rows" id="topPlayers"></div></section>
+              <section class="card" id="matches"><div class="card-head"><h3>Последние матчи</h3><span class="hint">Результаты</span></div><div id="latestMatches"></div></section>
+              </div>
+              <section class="card" id="players"><div class="card-head"><h3>Игроки турнира</h3><span class="hint">Статистика MVP</span></div><div class="rows" id="allPlayers"></div></section>
+              <section class="card admin" id="admin"><div class="card-head"><h3>Админ-панель</h3><span class="tag">УПРАВЛЕНИЕ</span></div>
+              <p class="hint">Добавляй игроков и результаты матчей. Игрок, выбранный MVP, автоматически получает +1 к своему счётчику.</p>
+              <h3 style="font-size:16px;margin:22px 0 12px">Добавить игрока</h3>
+              <div class="formgrid"><div class="field"><label>Ник игрока</label><input id="newPlayer" placeholder="Например, Player"></div><div class="field"><label>Команда</label><input id="newTeam" placeholder="Название команды"></div></div>
+              <div class="actions"><button class="btn" onclick="addPlayer()">Добавить игрока</button></div>
+              <h3 style="font-size:16px;margin:26px 0 12px">Добавить матч</h3>
+              <div class="formgrid">
+              <div class="field"><label>Команда 1</label><input id="team1" placeholder="Команда 1"></div>
+              <div class="field"><label>Команда 2</label><input id="team2" placeholder="Команда 2"></div>
+              <div class="field"><label>Счёт</label><input id="result" placeholder="2:1"></div>
+              <div class="field"><label>Дата матча</label><input id="matchDate" type="date"></div>
+              <div class="field"><label>MVP матча</label><select id="mvpSelect"><option value="">Сначала добавь игрока</option></select></div>
+              </div><div class="actions"><button class="btn" onclick="addMatch()">Сохранить матч</button><button class="btn secondary" onclick="exportData()">Экспорт данных</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Импорт данных</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
+              <div class="hint" style="margin-top:12px">Важно: данные сохраняются в этом браузере. Чтобы изменения были видны всем посетителям сайта, нужно подключить общую базу данных или вручную обновить данные в коде.</div>
+              </section>
+              </main>
+              <footer>IT-CUP · CS2 Tournament Platform</footer>
+              <script>
+              const KEY='itcup_data_v1';
+              let data=JSON.parse(localStorage.getItem(KEY)||'null')||{players:[],matches:[]};
+              function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+              function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+              function counts(){const c={};data.players.forEach(p=>c[p.id]=0);data.matches.forEach(m=>{if(m.mvpId in c)c[m.mvpId]++});return c}
+              function render(){
+               const c=counts(), sorted=[...data.players].sort((a,b)=>(c[b.id]||0)-(c[a.id]||0)||a.name.localeCompare(b.name,'ru'));
+                document.getElementById('teamCount').textContent=new Set(data.players.map(p=>p.team).filter(Boolean)).size;
+                 document.getElementById('playerCount').textContent=data.players.length;
+                  document.getElementById('matchCount').textContent=data.matches.length;
+                   document.getElementById('mvpTotal').textContent=data.matches.filter(m=>m.mvpId).length;
+                    document.getElementById('topPlayers').innerHTML=sorted.length?sorted.slice(0,8).map((p,i)=>`<div class="item"><div class="rank">#${i+1}</div><div class="avatar">${esc(p.name.slice(0,2).toUpperCase())}</div><div class="info"><b>${esc(p.name)}</b><small>${esc(p.team||'Без команды')}</small></div><div class="score">${c[p.id]||0} MVP</div></div>`).join(''):'<div class="empty">Пока нет игроков. Добавь их через админ-панель.</div>';
+                     document.getElementById('allPlayers').innerHTML=sorted.length?sorted.map(p=>`<div class="item"><div class="avatar">${esc(p.name.slice(0,2).toUpperCase())}</div><div class="info"><b>${esc(p.name)}</b><small>${esc(p.team||'Без команды')}</small></div><div class="score">${c[p.id]||0} MVP</div><button class="danger" onclick="removePlayer('${p.id}')">Удалить</button></div>`).join(''):'<div class="empty">Список игроков пока пуст.</div>';
+                      const matches=[...data.matches].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.created-a.created);
+                       document.getElementById('latestMatches').innerHTML=matches.length?matches.slice(0,6).map(m=>{const p=data.players.find(x=>x.id===m.mvpId);return `<div class="match"><div class="matchtop"><span>${esc(m.date||'Дата не указана')}</span><span class="tag">ЗАВЕРШЁН</span></div><div class="teams"><span>${esc(m.t1)}</span><span class="vs">${esc(m.score)}</span><span>${esc(m.t2)}</span></div><div class="mvp">MVP матча: <b>${p?esc(p.name):'не указан'}</b></div></div>`}).join(''):'<div class="empty">Матчи появятся после добавления результатов.</div>';
+                        document.getElementById('mvpSelect').innerHTML=data.players.length?'<option value="">Выбери MVP</option>'+data.players.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.team||'Без команды')}</option>`).join(''):'<option value="">Сначала добавь игрока</option>';
+                        }
+                        function addPlayer(){const name=document.getElementById('newPlayer').value.trim(),team=document.getElementById('newTeam').value.trim();if(!name)return alert('Введи ник игрока');if(data.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert('Такой игрок уже есть');data.players.push({id:crypto.randomUUID(),name,team});document.getElementById('newPlayer').value='';document.getElementById('newTeam').value='';save()}
+                        function addMatch(){const t1=document.getElementById('team1').value.trim(),t2=document.getElementById('team2').value.trim(),score=document.getElementById('result').value.trim(),mvpId=document.getElementById('mvpSelect').value,date=document.getElementById('matchDate').value;if(!t1||!t2||!score)return alert('Заполни команды и счёт');if(!mvpId)return alert('Выбери MVP матча');data.matches.push({t1,t2,score,mvpId,date,created:Date.now()});['team1','team2','result'].forEach(id=>document.getElementById(id).value='');save();alert('Матч сохранён, MVP засчитан игроку!')}
+                        function removePlayer(id){if(!confirm('Удалить игрока? Его MVP в старых матчах перестанут учитываться.'))return;data.players=data.players.filter(p=>p.id!==id);save()}
+                        function showAdmin(){document.getElementById('admin').classList.add('open')}
+                        function exportData(){const a=document.createElement('a'),blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});a.href=URL.createObjectURL(blob);a.download='it-cup-data.json';a.click();URL.revokeObjectURL(a.href)}
+                        function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.players)||!Array.isArray(d.matches))throw Error();data=d;save();alert('Данные импортированы')}catch(_){alert('Не удалось прочитать файл')}};r.readAsText(f);e.target.value=''}
+                        render();
+                        </script>
+                        </body></html>
+
+                        
